@@ -14,7 +14,7 @@ import streamlit as st
 import google.generativeai as genai
 from research_data import SQM_RESEARCH, CASE_STUDY_POOL, PARTNER_ECOSYSTEM_NOTE
 
-MODEL = "gemini-3-flash-preview"
+MODEL = "gemini-2.5-flash"
 
 st.set_page_config(page_title="FlytBase Inbound BDR Agent", layout="wide")
 
