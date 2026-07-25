@@ -3,7 +3,7 @@ FlytBase Inbound BDR Agent — Hackathon Submission
 Takes one inbound lead email and runs it through 6 chained sub-agents
 (Qualification -> Research -> Response -> Case Study Match -> Partner Rec -> AE Handoff).
 
-Each stage = one Claude call with its own system prompt (a "sub-agent"),
+Each stage = one Gemini call with its own system prompt (a "sub-agent"),
 consuming the previous stages' structured output. This is the delegation
 model shown in the mind map.
 """
@@ -11,31 +11,27 @@ model shown in the mind map.
 import os
 import json
 import streamlit as st
-from anthropic import Anthropic
+import google.generativeai as genai
 from research_data import SQM_RESEARCH, CASE_STUDY_POOL, PARTNER_ECOSYSTEM_NOTE
 
-MODEL = "claude-sonnet-5"
+MODEL = "gemini-3-flash-preview"
 
 st.set_page_config(page_title="FlytBase Inbound BDR Agent", layout="wide")
 
 # ---------- API key ----------
-api_key = st.sidebar.text_input("Anthropic API key", type="password",
-                                 value=os.environ.get("ANTHROPIC_API_KEY", ""))
+api_key = st.sidebar.text_input("Google AI API key", type="password",
+                                 value=os.environ.get("GOOGLE_API_KEY", ""))
 if not api_key:
-    st.info("Enter your Anthropic API key in the sidebar to run the agent.")
+    st.info("Enter your Google AI Studio API key in the sidebar to run the agent.")
     st.stop()
 
-client = Anthropic(api_key=api_key)
+genai.configure(api_key=api_key)
 
 
 def call_stage(system_prompt: str, user_prompt: str) -> str:
-    resp = client.messages.create(
-        model=MODEL,
-        max_tokens=1500,
-        system=system_prompt,
-        messages=[{"role": "user", "content": user_prompt}],
-    )
-    return "".join(b.text for b in resp.content if b.type == "text")
+    model = genai.GenerativeModel(MODEL, system_instruction=system_prompt)
+    resp = model.generate_content(user_prompt)
+    return resp.text
 
 
 # ---------- Lead input ----------
