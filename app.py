@@ -10,6 +10,7 @@ model shown in the mind map.
 
 import os
 import json
+import time
 import streamlit as st
 import google.generativeai as genai
 from research_data import SQM_RESEARCH, CASE_STUDY_POOL, PARTNER_ECOSYSTEM_NOTE
@@ -69,7 +70,7 @@ if run:
         results["qualification"] = call_stage(sys1, f"Inbound email:\n{email_text}")
     st.subheader("Stage 1 — Qualification (MEDDPICC)")
     st.code(results["qualification"], language="json")
-
+    time.sleep(5)
     # ---- Stage 2: Deep Account Research ----
     with st.spinner("Stage 2/6 — Account research..."):
         sys2 = (
@@ -85,6 +86,7 @@ if run:
         )
     st.subheader("Stage 2 — Deep Account Research")
     st.markdown(results["research"])
+    time.sleep(5)
 
     # ---- Stage 3: Response Generation ----
     with st.spinner("Stage 3/6 — Drafting response sequence..."):
@@ -102,6 +104,7 @@ if run:
         )
     st.subheader("Stage 3 — Response Sequence")
     st.markdown(results["responses"])
+    time.sleep(5)
 
     # ---- Stage 4: Case Study Matching ----
     with st.spinner("Stage 4/6 — Matching case study..."):
@@ -118,6 +121,7 @@ if run:
         )
     st.subheader("Stage 4 — Case Study Match")
     st.markdown(results["case_study"])
+    time.sleep(5)
 
     # ---- Stage 5: Partner Identification ----
     with st.spinner("Stage 5/6 — Go-to-market motion..."):
@@ -132,6 +136,7 @@ if run:
         )
     st.subheader("Stage 5 — Partner / GTM Motion")
     st.markdown(results["partner"])
+    time.sleep(5)
 
     # ---- Stage 6: AE Handoff Summary ----
     with st.spinner("Stage 6/6 — AE handoff summary..."):
